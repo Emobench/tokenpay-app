@@ -1,0 +1,432 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap');
+@import "tailwindcss";
+
+:root {
+  --zoom-bg: #0A0A0B;
+  --zoom-text: #FFFFFF;
+  --zoom-zinc-950: #0A0A0B;
+  --zoom-zinc-900: #151517;
+  --zoom-zinc-850: #1C1C1E;
+  --zoom-zinc-800: #262626;
+  
+  --zoom-zinc-50: #0A0A0B;
+  --zoom-zinc-100: #151517;
+  --zoom-zinc-200: #262626;
+  --zoom-zinc-300: #262626;
+  --zoom-zinc-400: #A0A0A0;
+  --zoom-zinc-500: #808080;
+}
+
+.light {
+  --zoom-bg: #F4F4F6;
+  --zoom-text: #18181F;
+  --zoom-zinc-950: #F4F4F6;
+  --zoom-zinc-900: #FFFFFF;
+  --zoom-zinc-850: #E4E4E7;
+  --zoom-zinc-800: #D4D4D8;
+  
+  --zoom-zinc-50: #FFFFFF;
+  --zoom-zinc-100: #F4F4F6;
+  --zoom-zinc-200: #E4E4E7;
+  --zoom-zinc-300: #E4E4E7;
+  --zoom-zinc-400: #4B5563;
+  --zoom-zinc-500: #6B7280;
+}
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Outfit", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  /* Geometric Balance Core Color Mappings */
+  --color-zinc-950: var(--zoom-zinc-950);
+  --color-zinc-900: var(--zoom-zinc-900);
+  --color-zinc-850: var(--zoom-zinc-850);
+  --color-zinc-800: var(--zoom-zinc-800);
+  
+  --color-zinc-50: var(--zoom-zinc-50);
+  --color-zinc-100: var(--zoom-zinc-100);
+  --color-zinc-200: var(--zoom-zinc-200);
+  --color-zinc-300: var(--zoom-zinc-300);
+  --color-zinc-400: var(--zoom-zinc-400);
+  --color-zinc-500: var(--zoom-zinc-500);
+  
+  /* Accent Mappings: Brand transitions from orange to Geometric Balance Green */
+  --color-orange-500: #10B981; /* --accent-green */
+  --color-orange-600: #059669; /* hover green */
+  --color-orange-400: #34D399; /* active/light green */
+  --color-orange-100: rgba(16, 185, 129, 0.1);
+  --color-orange-950: rgba(16, 185, 129, 0.25);
+
+  --color-teal-500: #10B981;
+}
+
+/* Custom scrollbars for category selectors */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Base font classes and custom dark properties */
+html, body {
+  margin: 0 !important;
+  padding: 0 !important;
+  width: 100vw;
+  max-width: 100%;
+  overflow-x: hidden;
+}
+
+body {
+  font-family: var(--font-sans);
+  background-color: var(--zoom-bg) !important;
+  color: var(--zoom-text) !important;
+}
+
+h1, h2, h3, h4, .font-display {
+  font-family: var(--font-display);
+}
+
+/* Custom Geometric Shadows and Borders */
+.geom-border {
+  border: 1px solid var(--zoom-zinc-800);
+}
+.geom-card {
+  background-color: var(--zoom-zinc-900);
+  border: 1px solid var(--zoom-zinc-800);
+}
+.geom-pill {
+  background-color: rgba(16, 185, 129, 0.12);
+  color: #10B981;
+  border: 1px solid rgba(16, 185, 129, 0.2);
+}
+
+/* Light mode overrides for nesting rules */
+.light body {
+  background-color: var(--zoom-bg) !important;
+  color: var(--zoom-text) !important;
+}
+
+.light .bg-black, .light .bg-zinc-950 {
+  background-color: var(--zoom-zinc-950) !important;
+}
+
+.light .bg-zinc-900 {
+  background-color: var(--zoom-zinc-900) !important;
+}
+
+.light .border-zinc-800, .light .border-zinc-855, .light .border-zinc-900 {
+  border-color: var(--zoom-zinc-800) !important;
+}
+
+.light .text-white {
+  color: #111827 !important;
+}
+
+/* Prevent white text hiding on backgrounds within specific common badges or tags in light mode */
+.light .bg-orange-500.text-zinc-950, .light .bg-emerald-500.text-zinc-950 {
+  color: #0A0A0B !important;
+}
+
+.light button.bg-orange-500 text-zinc-950, .light a.bg-orange-500 text-zinc-950 {
+  color: #0A0A0B !important;
+}
+
+.light input::placeholder, .light textarea::placeholder {
+  color: #9CA3AF !important;
+}
+
+/* 📱 MOBILE NAVIGATION BAR ALIGNMENT & VISIBILITY RE-STYLE */
+.mobile-nav-container {
+  display: flex !important;
+  flex-direction: row !important;
+  justify-content: space-between !important;
+  align-items: center !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  box-sizing: border-box !important;
+  gap: 16px !important; /* Desktop gap between left branding and right icons */
+}
+
+/* Left Branding Side Wrapper */
+.nav-branding-group {
+  display: flex !important;
+  align-items: center !important;
+  gap: 12px !important;
+  min-width: 0 !important; /* Avoid overflow */
+}
+
+/* Right Icons Side Wrapper */
+.nav-icons-group {
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: center !important;
+  gap: 12px !important; /* Desktop gap between icons */
+  flex-shrink: 0 !important;
+}
+
+/* White background icon buttons with border-radius and padding for visibility */
+.nav-icon-btn {
+  background-color: #ffffff !important;
+  color: #111827 !important;
+  border-radius: 9999px !important; /* Elegant circle */
+  width: 44px !important;
+  height: 44px !important;
+  padding: 8px !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  border: 1px solid #e5e7eb !important;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06) !important;
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1) !important;
+  cursor: pointer !important;
+  flex-shrink: 0 !important;
+  position: relative !important;
+}
+
+.nav-role-badge {
+  background-color: #ffffff !important;
+  color: #111827 !important;
+  border: 1px solid #e5e7eb !important;
+  font-weight: 800 !important;
+  font-size: 9.5px !important;
+  text-transform: uppercase !important;
+  padding: 3px 9px !important;
+  border-radius: 5px !important;
+  letter-spacing: 0.05em !important;
+  box-shadow: 0 1px 2px rgba(0,0,0,0.05) !important;
+  flex-shrink: 0 !important;
+}
+
+.nav-icon-btn:hover {
+  background-color: #f3f4f6 !important;
+  transform: translateY(-1px);
+}
+
+.nav-icon-btn:active {
+  transform: translateY(0) scale(0.95);
+}
+
+/* Icons are set to 18px by 18px as requested */
+.nav-icon-btn svg {
+  width: 18px !important;
+  height: 18px !important;
+}
+
+/* Responsive Overrides via Mobile Media Query */
+@media (max-width: 639px) {
+  .mobile-nav-container {
+    gap: 8px !important;
+    padding: 4px 0 !important;
+  }
+  
+  .nav-branding-group {
+    gap: 8px !important;
+  }
+  
+  /* Text container styles on mobile */
+  .nav-branding-group h2 {
+    font-size: 11.5px !important;
+    letter-spacing: -0.01em !important;
+  }
+  
+  .nav-branding-group p {
+    font-size: 7.5px !important;
+    letter-spacing: 0.02em !important;
+  }
+
+  .nav-role-badge {
+    font-size: 7px !important;
+    padding: 1.5px 4.5px !important;
+    border-radius: 4px !important;
+  }
+  
+  /* Use gap: 8px between 5 icons on mobile */
+  .nav-icons-group {
+    gap: 8px !important;
+  }
+  
+  /* Keep touch targets at 44px on mobile via padding: 8px and dimension safety */
+  .nav-icon-btn {
+    width: 36px !important; /* Compact but highly usable tap size with 8px pad */
+    height: 36px !important;
+    padding: 8px !important;
+  }
+
+  .nav-icon-btn svg {
+    width: 18px !important;
+    height: 18px !important;
+  }
+}
+
+/* 📱 MOBILE BOTTOM TAB BAR PANEL */
+.mobile-bottom-tab-bar {
+  display: flex !important;
+  justify-content: space-around !important;
+  align-items: center !important;
+  background-color: #ffffff !important;
+  border-top: 1px solid #e5e7eb !important;
+  box-shadow: 0 -4px 12px -2px rgba(0, 0, 0, 0.08) !important;
+  padding: 6px 0 !important;
+  position: absolute !important;
+  bottom: 0 !important;
+  left: 0 !important;
+  right: 0 !important;
+  height: 64px !important;
+  z-index: 50 !important;
+  box-sizing: border-box !important;
+  transition: background-color 0.3s, border-color 0.3s !important;
+}
+
+.dark .mobile-bottom-tab-bar {
+  background-color: #09090b !important; /* Matches bg-zinc-950 of dark customer screens */
+  border-top: 1px solid #27272a !important; /* Matches dark mode border-zinc-800 exactly */
+  box-shadow: 0 -4px 20px rgba(0, 0, 0, 0.4) !important;
+}
+
+/* Individual tab buttons with exactly 44x44px touch targets minimum dimensions */
+.bottom-tab-item {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: center !important;
+  cursor: pointer !important;
+  transition: all 0.2s ease-in-out !important;
+  user-select: none !important;
+  border: none !important;
+  background: transparent !important;
+  padding: 4px !important;
+  min-width: 60px !important;
+  height: 52px !important; /* Ensure abundant touch area */
+  border-radius: 8px !important;
+  color: #71717a !important; /* Muted gray (zinc-500) for light mode */
+}
+
+.dark .bottom-tab-item {
+  color: #a1a1aa !important; /* Muted gray (zinc-400) for dark mode */
+}
+
+/* Icons styling within bottom navigation list */
+.bottom-tab-item svg {
+  width: 20px !important;
+  height: 20px !important;
+  transition: transform 0.2s ease !important;
+}
+
+/* Label below each icon */
+.bottom-tab-label {
+  font-size: 9px !important;
+  font-weight: 700 !important;
+  margin-top: 3px !important;
+  text-transform: uppercase !important;
+  letter-spacing: 0.02em !important;
+}
+
+/* Active Highlight state for the current tab item selector */
+.bottom-tab-item.active {
+  color: #f97316 !important; /* Warm theme color (orange-500 equivalent) */
+}
+
+.dark .bottom-tab-item.active {
+  color: #f97316 !important;
+}
+
+.bottom-tab-item.active svg {
+  transform: scale(1.1);
+  color: #f97316 !important;
+}
+
+.dark .bottom-tab-item.active svg {
+  color: #f97316 !important;
+}
+
+/* Bottom padding class so key scrollable views are not truncated behind the fixed tab bar */
+.pb-padded-tabbar {
+  padding-bottom: 74px !important;
+}
+
+/* 📱 REDESIGNED CUSTOMER MOBILE HEADER (COLUMN LAYOUT STYLE) */
+.customer-header-container {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 12px !important;
+  width: 100% !important;
+  box-sizing: border-box !important;
+}
+
+.customer-header-top-row {
+  display: flex !important;
+  flex-direction: row !important;
+  justify-content: space-between !important;
+  align-items: center !important;
+  width: 100% !important;
+}
+
+.customer-header-icons-row {
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: center !important;
+  gap: 16px !important; /* gap between icons 16px as requested */
+  width: 100% !important;
+  justify-content: flex-start !important; /* aligned under left section */
+}
+
+/* White background circular action icon buttons with exact 44x44px touch target */
+.customer-header-icon-btn {
+  background-color: #ffffff !important;
+  color: #111827 !important;
+  border-radius: 9999px !important; /* Circle border-radius */
+  width: 44px !important;  /* 44px touch target width */
+  height: 44px !important; /* 44px touch target height */
+  padding: 8px !important; /* padding: 8px around each icon to maintain */
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  border: 1px solid #e5e7eb !important;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06) !important;
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1) !important;
+  cursor: pointer !important;
+  flex-shrink: 0 !important;
+  position: relative !important;
+}
+
+.customer-header-icon-btn:hover {
+  background-color: #f3f4f6 !important;
+}
+
+.customer-header-icon-btn:active {
+  transform: translateY(0) scale(0.95);
+}
+
+/* Set icon vector elements to exactly 20px by 20px */
+.customer-header-icon-btn svg {
+  width: 20px !important;
+  height: 20px !important;
+}
+
+/* 📱 DEALS ROW MOBILE AND DESKTOP HEADERS */
+.deals-row {
+  display: flex !important;
+  justify-content: space-between !important;
+  align-items: center !important;
+  width: 100% !important;
+}
+
+.discounted-badge {
+  padding: 4px 10px !important;
+  font-size: 11px !important;
+  border-radius: 20px !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 4px !important;
+  white-space: nowrap !important;
+}
+
+.item-count {
+  font-size: 10px !important;
+}
+
+
+

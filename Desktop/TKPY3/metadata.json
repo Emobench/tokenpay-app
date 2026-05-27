@@ -1,0 +1,8 @@
+{
+  "name": "TokenPay",
+  "description": "Eco-friendly payment and food waste reduction platform. Buy near-expiry products at deep discounts and earn tokens for wallet deposits.",
+  "requestFramePermissions": [
+    "camera"
+  ],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
